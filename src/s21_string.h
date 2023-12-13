@@ -5,6 +5,9 @@
 #define s21_NULL (void*)0
 
 #include <stdio.h>
+#include <locale.h>
+#include <stdlib.h>
+
 
 //Поиск
 
@@ -19,4 +22,3 @@ s21_size_t s21_strlen(const char *str);
 s21_size_t s21_strcspn(const char *str1, const char *str2);
 
 #endif
-
