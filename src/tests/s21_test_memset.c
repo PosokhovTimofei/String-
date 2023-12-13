@@ -1,0 +1,18 @@
+#include "../include_tests/s21_tests.h"
+
+START_TEST(string_test) {
+    char res[] = "string";
+    char expected[] = "string";
+    char replace = 'a';
+    s21_size_t n_byte = 5;
+
+    s21_memset(res, replace, n_byte);
+    memset(expected, replace, n_byte);
+}
+END_TEST
+
+Suite *suite_memcet(void) {
+    Suite *s = suite_create("suite_memset");
+    TCase *tc = tcase_create("memset_tc");
+    tcase_add_test(tc, string_test);
+}
