@@ -17,4 +17,7 @@ Suite *suite_strncat(void) {
     Suite *s = suite_create("suite_strncat");
     TCase *tc = tcase_create("strncat_tc");
     tcase_add_test(tc, string);
+
+    suite_add_tcase(s, tc);
+    return s;
 }

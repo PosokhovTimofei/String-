@@ -16,9 +16,12 @@
 //Вспомогательные (включая копирование)
 char *s21_strtok(char *str, const char *delim);
 char *s21_strcpy(char *dest, const char *src);
+char *s21_strncat(char *dest, const char *src, s21_size_t n);
+
 
 //Вычисление
 s21_size_t s21_strlen(const char *str);
 s21_size_t s21_strcspn(const char *str1, const char *str2);
 
 #endif
+

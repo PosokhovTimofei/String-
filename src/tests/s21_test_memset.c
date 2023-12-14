@@ -15,4 +15,7 @@ Suite *suite_memcet(void) {
     Suite *s = suite_create("suite_memset");
     TCase *tc = tcase_create("memset_tc");
     tcase_add_test(tc, string_test);
+
+    suite_add_tcase(s, tc);
+    return s;
 }
