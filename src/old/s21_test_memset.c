@@ -1,4 +1,4 @@
-#include "../include_tests/s21_tests.h"
+#include "s21_tests.h"
 
 START_TEST(string_test) {
     char res[] = "string";
@@ -8,6 +8,7 @@ START_TEST(string_test) {
 
     s21_memset(res, replace, n_byte);
     memset(expected, replace, n_byte);
+    ck_assert_str_eq(res, expected);
 }
 END_TEST
 

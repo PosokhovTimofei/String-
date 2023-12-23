@@ -1,0 +1,336 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - tests.info - src/s21_sprintf.c</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html">top level</a> - <a href="index.html">src</a> - s21_sprintf.c<span style="font-size: 80%;"> (source / <a href="s21_sprintf.c.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">tests.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">47.8&nbsp;%</td>
+            <td class="headerCovTableEntry">180</td>
+            <td class="headerCovTableEntry">86</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2023-12-23 20:36:45</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">75.0&nbsp;%</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">6</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : #include &lt;stdio.h&gt;</span>
+<span id="L2"><span class="lineNum">       2</span>              : #include &quot;s21_string.h&quot;</span>
+<span id="L3"><span class="lineNum">       3</span>              : #include &lt;stdarg.h&gt;</span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &lt;stdlib.h&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span> <span class="tlaGNC tlaBgGNC">           2 : const char* parser(const char* format, flags* flg){</span></span>
+<span id="L7"><span class="lineNum">       7</span> <span class="tlaGNC">           2 :     while(*format){                             //сначала смотрим наличие флагов</span></span>
+<span id="L8"><span class="lineNum">       8</span> <span class="tlaGNC">           2 :         if (*format == '+')</span></span>
+<span id="L9"><span class="lineNum">       9</span> <span class="tlaUNC tlaBgUNC">           0 :             flg-&gt;plus = 1;</span></span>
+<span id="L10"><span class="lineNum">      10</span> <span class="tlaGNC tlaBgGNC">           2 :         else if (*format == '-')</span></span>
+<span id="L11"><span class="lineNum">      11</span> <span class="tlaUNC tlaBgUNC">           0 :             flg-&gt;minus = 1;</span></span>
+<span id="L12"><span class="lineNum">      12</span> <span class="tlaGNC tlaBgGNC">           2 :         else if (*format == ' ')</span></span>
+<span id="L13"><span class="lineNum">      13</span> <span class="tlaUNC tlaBgUNC">           0 :             flg-&gt;space = 1;</span></span>
+<span id="L14"><span class="lineNum">      14</span>              :         else </span>
+<span id="L15"><span class="lineNum">      15</span> <span class="tlaGNC tlaBgGNC">           2 :             break;</span></span>
+<span id="L16"><span class="lineNum">      16</span> <span class="tlaUNC tlaBgUNC">           0 :         format++;</span></span>
+<span id="L17"><span class="lineNum">      17</span>              :     }</span>
+<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC tlaBgGNC">           2 :     if(flg-&gt;plus == 1)                          // если есть пллюс, пробел не считаем</span></span>
+<span id="L19"><span class="lineNum">      19</span> <span class="tlaUNC tlaBgUNC">           0 :         flg-&gt;space = 0;                         //</span></span>
+<span id="L20"><span class="lineNum">      20</span> <span class="tlaGNC tlaBgGNC">           2 :     while(*format){                             // проверяем ширину</span></span>
+<span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">           2 :         if (*format &gt; 47 &amp;&amp; *format &lt; 58)</span></span>
+<span id="L22"><span class="lineNum">      22</span> <span class="tlaUNC tlaBgUNC">           0 :             flg-&gt;width = flg-&gt;width*10 + *format - 48;</span></span>
+<span id="L23"><span class="lineNum">      23</span>              :         else</span>
+<span id="L24"><span class="lineNum">      24</span>              :             break;</span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaUNC">           0 :         format++;</span></span>
+<span id="L26"><span class="lineNum">      26</span>              :     }</span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC tlaBgGNC">           2 :     if(*format == '.'){                         // точность</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaUNC tlaBgUNC">           0 :         flg-&gt;point = 1;</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaUNC">           0 :         format++;</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaUNC">           0 :         while(*format){</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaUNC">           0 :             if (*format &gt; 47 &amp;&amp; *format &lt; 58)</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaUNC">           0 :                 flg-&gt;accuracy = flg-&gt;accuracy*10 + *format - 48;</span></span>
+<span id="L33"><span class="lineNum">      33</span>              :             else</span>
+<span id="L34"><span class="lineNum">      34</span>              :                 break;</span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaUNC">           0 :             format++;</span></span>
+<span id="L36"><span class="lineNum">      36</span>              :         }</span>
+<span id="L37"><span class="lineNum">      37</span>              :     }</span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC tlaBgGNC">           2 :     if(*format == 'h'){</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaUNC tlaBgUNC">           0 :         flg-&gt;h = 1;</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaUNC">           0 :         format++;</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC tlaBgGNC">           2 :     } else if(*format == 'l'){</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaUNC tlaBgUNC">           0 :         flg-&gt;l = 1;</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaUNC">           0 :         format++;</span></span>
+<span id="L44"><span class="lineNum">      44</span>              :     }</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC tlaBgGNC">           2 :     if(*format == 'c'){                        // спецификаторы</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaUNC tlaBgUNC">           0 :         flg-&gt;c = 1;</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC tlaBgGNC">           2 :     } else if(*format == 'd'){</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">           2 :         flg-&gt;d = 1;</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaUNC tlaBgUNC">           0 :     } else if(*format == 'f'){ </span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC">           0 :         flg-&gt;f = 1;</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaUNC">           0 :     } else if(*format == 's'){</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaUNC">           0 :         flg-&gt;s = 1;</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaUNC">           0 :     } else if(*format == 'u'){</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaUNC">           0 :         flg-&gt;u = 1;</span></span>
+<span id="L55"><span class="lineNum">      55</span>              :     }</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC tlaBgGNC">           2 :     return format;</span></span>
+<span id="L57"><span class="lineNum">      57</span>              : }</span>
+<span id="L58"><span class="lineNum">      58</span>              : </span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">           2 : int s21_sprintf(char*str, const char* format, ...){</span></span>
+<span id="L60"><span class="lineNum">      60</span>              :     va_list arguments;</span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">           2 :     va_start(arguments, format);</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">           2 :     char* first = str;</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">          34 :     while(*format){</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          32 :         if (*format == '%'){</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">           2 :             format++;</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">           2 :             flags flg = {0};</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">           2 :             format = parser(format, &amp;flg);</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">           2 :             printf(&quot;accuracy: %d\n&quot;, flg.accuracy);</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">           2 :             str = output_spec(&amp;flg, str,arguments);</span></span>
+<span id="L70"><span class="lineNum">      70</span>              :             //printf(&quot;str: %c\n&quot;, *(str-1));</span>
+<span id="L71"><span class="lineNum">      71</span>              :             //printf(&quot;format: %c\n&quot;, *format);</span>
+<span id="L72"><span class="lineNum">      72</span>              :         }</span>
+<span id="L73"><span class="lineNum">      73</span>              :         else{</span>
+<span id="L74"><span class="lineNum">      74</span>              :             //printf(&quot;format2: %c\n&quot;, *format);</span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">          30 :             *str = *format;</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">          30 :             str++;</span></span>
+<span id="L77"><span class="lineNum">      77</span>              :         }</span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">          32 :         format++;</span></span>
+<span id="L79"><span class="lineNum">      79</span>              :     }</span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">           2 :     *str = '\0';</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">           2 :     va_end(arguments);</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">           2 :     return str - first;</span></span>
+<span id="L83"><span class="lineNum">      83</span>              : }</span>
+<span id="L84"><span class="lineNum">      84</span>              : </span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">           2 : char* output_spec(flags* flg, char* str, va_list arguments){</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">           2 :     if(flg-&gt;d == 1 || flg-&gt;u == 1){</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">           2 :         str = add_in_str_d_u(flg, str, arguments);</span></span>
+<span id="L88"><span class="lineNum">      88</span>              :     }</span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">           2 :     if(flg-&gt;c == 1 || flg-&gt;s == 1){</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaUNC tlaBgUNC">           0 :         str = add_in_str_s_c(flg, str, arguments);</span></span>
+<span id="L91"><span class="lineNum">      91</span>              :     }</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC tlaBgGNC">           2 :     return str;</span></span>
+<span id="L93"><span class="lineNum">      93</span>              : }</span>
+<span id="L94"><span class="lineNum">      94</span>              : </span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">           2 : int size_of_argument_int(flags* flg, long int a){</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">           2 :     int rezult = 0;</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">           2 :     long int cp_a = a;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">           2 :     if(cp_a &lt; 0)</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">           1 :         cp_a = -cp_a;</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">           7 :     while(cp_a &gt; 0){</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">           5 :         cp_a /= 10;</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">           5 :         rezult++;</span></span>
+<span id="L103"><span class="lineNum">     103</span>              :     }</span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">           2 :     if(a == 0 &amp;&amp; rezult == 0)</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaUNC tlaBgUNC">           0 :         rezult++;</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC tlaBgGNC">           2 :     if (flg-&gt;plus == 1 || flg-&gt;space == 1 || a &lt; 0)</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">           1 :         rezult++;</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">           2 :     if(flg-&gt;width &gt; rezult)</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaUNC tlaBgUNC">           0 :         rezult = flg-&gt;width;</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC tlaBgGNC">           2 :     if(flg-&gt;accuracy &gt;= rezult){</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaUNC tlaBgUNC">           0 :         rezult = flg-&gt;accuracy;</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaUNC">           0 :         if (flg-&gt;plus == 1 || flg-&gt;space == 1 || a &lt; 0)</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaUNC">           0 :         rezult++;</span></span>
+<span id="L114"><span class="lineNum">     114</span>              :     }</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC tlaBgGNC">           2 :     return rezult;</span></span>
+<span id="L116"><span class="lineNum">     116</span>              : }</span>
+<span id="L117"><span class="lineNum">     117</span>              : </span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaUNC tlaBgUNC">           0 : int size_of_argument_c_s(flags* flg, char* b){</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaUNC">           0 :     int rezult = 0;</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaUNC">           0 :     if (s21_strlen(b) &lt; (size_t)flg-&gt;width)                 /////////////////////////</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaUNC">           0 :         rezult = flg-&gt;width;</span></span>
+<span id="L122"><span class="lineNum">     122</span>              :     else</span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaUNC">           0 :         rezult = s21_strlen(b);                     /////////////////////////</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaUNC">           0 :     return rezult;</span></span>
+<span id="L125"><span class="lineNum">     125</span>              : }</span>
+<span id="L126"><span class="lineNum">     126</span>              : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">           0 : char* add_in_str_s_c(flags* flg, char* str, va_list arguments){</span></span>
+<span id="L128"><span class="lineNum">     128</span>              :     char* b;</span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaUNC">           0 :     b = (char*)malloc(sizeof(char));</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaUNC">           0 :     if(flg-&gt;c == 1){</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaUNC">           0 :         *b = (char)va_arg(arguments, int);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaUNC">           0 :         b[1] = '\0';</span></span>
+<span id="L133"><span class="lineNum">     133</span>              :     }</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">           0 :     if(flg-&gt;s == 1){</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaUNC">           0 :         free(b);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">           0 :         b = (char*)va_arg(arguments, char*);</span></span>
+<span id="L137"><span class="lineNum">     137</span>              :     }</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaUNC">           0 :     int size_array = size_of_argument_c_s(flg, b);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">           0 :     char* array = (char*)malloc(sizeof(char)*size_array);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaUNC">           0 :     int total = 0;</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaUNC">           0 :     for(int i = 0; i &lt; size_array; i++){</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">           0 :         if(flg-&gt;minus == 1){</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">           0 :             if(b[total] != '\0'){</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaUNC">           0 :                 array[i] = b[total];</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC">           0 :                 total++;</span></span>
+<span id="L146"><span class="lineNum">     146</span>              :             }</span>
+<span id="L147"><span class="lineNum">     147</span>              :             else{</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaUNC">           0 :                 array[i] = ' ';</span></span>
+<span id="L149"><span class="lineNum">     149</span>              :             }</span>
+<span id="L150"><span class="lineNum">     150</span>              :         }</span>
+<span id="L151"><span class="lineNum">     151</span>              :         else{</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaUNC">           0 :             if(i &lt; (int)(size_array - s21_strlen(b))){              /////////////////////////////</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaUNC">           0 :                 array[i] = ' ';</span></span>
+<span id="L154"><span class="lineNum">     154</span>              :             }</span>
+<span id="L155"><span class="lineNum">     155</span>              :             else{</span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaUNC">           0 :                 array[i] = b[total];</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC">           0 :                 total++;</span></span>
+<span id="L158"><span class="lineNum">     158</span>              :             }</span>
+<span id="L159"><span class="lineNum">     159</span>              :         }</span>
+<span id="L160"><span class="lineNum">     160</span>              :     }</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">           0 :     if(flg-&gt;c == 1)</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaUNC">           0 :         free(b);</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaUNC">           0 :     array[size_array] = '\0';</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaUNC">           0 :     for(int i = 0; i &lt; size_array; i++){</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaUNC">           0 :         *str = array[i];</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaUNC">           0 :         str++;</span></span>
+<span id="L167"><span class="lineNum">     167</span>              :     }</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaUNC">           0 :     free(array);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">           0 :     return str;</span></span>
+<span id="L170"><span class="lineNum">     170</span>              : }</span>
+<span id="L171"><span class="lineNum">     171</span>              : </span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC tlaBgGNC">           2 : char* add_in_str_d_u(flags* flg, char* str, va_list arguments){</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           2 :     long int a = 0;</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           2 :     if(flg-&gt;l == 1 &amp;&amp; flg-&gt;d == 1){</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaUNC tlaBgUNC">           0 :         a = (long int)va_arg(arguments, long int);</span></span>
+<span id="L176"><span class="lineNum">     176</span>              :     }</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC tlaBgGNC">           2 :     else if(flg-&gt;h == 1){</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaUNC tlaBgUNC">           0 :         if (flg-&gt;d == 1)</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaUNC">           0 :             a = (short)va_arg(arguments, int);</span></span>
+<span id="L180"><span class="lineNum">     180</span>              :         else</span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaUNC">           0 :             a = (short unsigned)va_arg(arguments, unsigned);</span></span>
+<span id="L182"><span class="lineNum">     182</span>              :     }</span>
+<span id="L183"><span class="lineNum">     183</span>              :     else{</span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC tlaBgGNC">           2 :         if (flg-&gt;d == 1)</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           2 :             a = (int)va_arg(arguments, int);</span></span>
+<span id="L186"><span class="lineNum">     186</span>              :         else</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaUNC tlaBgUNC">           0 :             a = (unsigned int)va_arg(arguments, unsigned);</span></span>
+<span id="L188"><span class="lineNum">     188</span>              :     }</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC tlaBgGNC">           2 :     int size = size_of_argument_int(flg, a);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           2 :     printf(&quot;size %d\n&quot;,size);</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           2 :     int cp_size = size;</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           2 :     char * arr = (char*)malloc(size*sizeof(char));</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           2 :     long int cp_a2 = a;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           2 :     if(cp_a2 &lt; 0)</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">           1 :         cp_a2 = -cp_a2;</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           2 :     if (cp_a2 != 0){</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           7 :         while(cp_a2 &gt; 0){</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">           5 :             arr[cp_size-1] = cp_a2%10 + 48;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           5 :             cp_a2 /= 10;</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           5 :             cp_size -= 1;</span></span>
+<span id="L201"><span class="lineNum">     201</span>              :         }</span>
+<span id="L202"><span class="lineNum">     202</span>              :     }</span>
+<span id="L203"><span class="lineNum">     203</span>              :     else{</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaUNC tlaBgUNC">           0 :         arr[cp_size - 1] = a + 48;</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaUNC">           0 :         cp_size -= 1;</span></span>
+<span id="L206"><span class="lineNum">     206</span>              :     }</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC tlaBgGNC">           2 :     if (flg-&gt;accuracy &gt; size - cp_size){</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaUNC tlaBgUNC">           0 :         int diff = flg-&gt;accuracy - (size - cp_size);</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaUNC">           0 :         for(int i = 0; i &lt; diff; i++){</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaUNC">           0 :             arr[cp_size-1] = '0';</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 :             cp_size--;</span></span>
+<span id="L212"><span class="lineNum">     212</span>              :         }</span>
+<span id="L213"><span class="lineNum">     213</span>              :     }</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC tlaBgGNC">           2 :     if (a &lt; 0){</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :         arr[cp_size - 1] = '-';</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">           1 :         cp_size -= 1;</span></span>
+<span id="L217"><span class="lineNum">     217</span>              :     }</span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           2 :     arr[size] = '\0';</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           2 :     arr = add_flags_d_u(arr, flg, a, cp_size);</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           8 :     for(int i = 0; i &lt; size; i++){</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           6 :         *str = arr[i];</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           6 :         str++;</span></span>
+<span id="L223"><span class="lineNum">     223</span>              :     }</span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           2 :     free(arr);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           2 :     return str;</span></span>
+<span id="L226"><span class="lineNum">     226</span>              : }</span>
+<span id="L227"><span class="lineNum">     227</span>              : </span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           2 : char* add_flags_d_u(char* arr, flags* flg, long int a, int cp_size){</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           2 :     if(flg-&gt;plus == 1 &amp;&amp; a &gt;= 0){</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaUNC tlaBgUNC">           0 :         arr[cp_size - 1] = '+';</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaUNC">           0 :         cp_size -= 1;</span></span>
+<span id="L232"><span class="lineNum">     232</span>              :     }</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC tlaBgGNC">           2 :     if(flg-&gt;space == 1 &amp;&amp; a &gt;= 0){</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaUNC tlaBgUNC">           0 :         arr[cp_size - 1] = ' ';</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaUNC">           0 :         cp_size -= 1;</span></span>
+<span id="L236"><span class="lineNum">     236</span>              :     }</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC tlaBgGNC">           2 :     if(flg-&gt;width != 0 &amp;&amp; cp_size &gt; 0){</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaUNC tlaBgUNC">           0 :         for(int i = cp_size-1; i &gt;= 0; i--){</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaUNC">           0 :             arr[i] = ' ';</span></span>
+<span id="L240"><span class="lineNum">     240</span>              :         }</span>
+<span id="L241"><span class="lineNum">     241</span>              :     }</span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC tlaBgGNC">           2 :     if(flg-&gt;minus == 1){</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaUNC tlaBgUNC">           0 :         int size = s21_strlen(arr);</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaUNC">           0 :         char* cp_arr = (char*)malloc(sizeof(char)*size);</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaUNC">           0 :         s21_strncpy(cp_arr, arr, size);</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaUNC">           0 :         int total = 0;</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaUNC">           0 :         for(int i = 0; i &lt; size; i++){</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaUNC">           0 :             if(cp_arr[i] == ' ' &amp;&amp; cp_arr[i+1] == ' ' &amp;&amp; flg-&gt;space == 1)</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaUNC">           0 :                 arr[size - i - 1] = cp_arr[i];</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaUNC">           0 :             else if(cp_arr[i] == ' ' &amp;&amp; flg-&gt;space != 1)</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaUNC">           0 :                 arr[size - i - 1] = cp_arr[i];</span></span>
+<span id="L252"><span class="lineNum">     252</span>              :             else{</span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaUNC">           0 :                 arr[total] = cp_arr[i];</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaUNC">           0 :                 total++;</span></span>
+<span id="L255"><span class="lineNum">     255</span>              :             }</span>
+<span id="L256"><span class="lineNum">     256</span>              :         }</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaUNC">           0 :         free(cp_arr);</span></span>
+<span id="L258"><span class="lineNum">     258</span>              :     }</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC tlaBgGNC">           2 :     return arr;</span></span>
+<span id="L260"><span class="lineNum">     260</span>              : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

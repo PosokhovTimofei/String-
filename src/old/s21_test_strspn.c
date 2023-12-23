@@ -1,6 +1,6 @@
-#include "../include_tests/s21_tests.h"
+#include "s21_tests.h"
 
-START_TEST(normal) {
+START_TEST(strspn1) {
     char s1[] = "0123456789";
     char s2[] = "6789";
 
@@ -12,7 +12,7 @@ Suite *suite_strspn(void) {
     Suite *s = suite_create("suite_strspn");
     TCase *tc = tcase_create("strspn_tc");
 
-    tcase_and_test(tc, normal);
+    tcase_add_test(tc, strspn1);
 
 
     suite_add_tcase(s, tc);

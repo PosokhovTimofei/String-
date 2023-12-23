@@ -1,17 +1,20 @@
 #include "s21_string.h"
 
-// Вычисляет длину начального сегмента str1, который полностью состоит из символов, не входящих в str2.
+s21_size_t s21_strcspn(const char* str1, const char* str2) {
+    int counter = 0;
 
-s21_size_t s21_strcspn(const char* str1, const char* str2) 
-{
-  char* scstr = (char*)str1;
-  s21_size_t k = 0; //для подсчета длины начального участка строки str1
-
-  for (; str1[k]; ++k) { 
-    if (!s21_strspn(scstr, str2)) { 
-      ++scstr; 
-    } else { 
+    for(const char *a = str1; *a; a++) {
+        unsigned short was = 0;
+        for (const char *b = str2; *b; b++) {
+            if(*a == *b) {
+                was = 1;
+                break;
+            }
+        }
+        if (was){
+          break;
+        } else counter ++;
     }
-  }
-  return k;
+    
+  return counter; 
 }

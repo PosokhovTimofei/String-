@@ -1,6 +1,6 @@
-#include "../include_tests/s21_tests.h"
+#include "s21_tests.h"
 
-START_TEST(correct_token) {
+START_TEST(strtok1) {
 char str1[] = "TheSame+S21 Apchi//HAHA HA";
 char str2[] = "TheSame+S21 Apchi//HAHA HA";
 const char delims[] = "+ //";
@@ -30,7 +30,7 @@ Suite *suite_strtok(void) {
     Suite *s = suite_create("suite_strtok");
     TCase *tc = tcase_create("strtok_tc");
 
-    tcase_and_test(tc, correct_token);
+    tcase_add_test(tc, strtok1);
 
 
     suite_add_tcase(s,tc);

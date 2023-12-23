@@ -5,7 +5,10 @@
 s21_size_t s21_strlen(const char *str)
 {
     s21_size_t length = 0; //переменная для хранения размера строки
-    for (; *(str + length); length++);
+    if(str) {
+         for (; str[length] != '\0'; length++);
+    }
+   
     return length;  
 }
 
