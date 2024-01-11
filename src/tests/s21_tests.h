@@ -13,4 +13,4 @@
 
 #include "../s21_string.h"
 
-#endif  // S21_INCLUDE_TESTS
+#endif // S21_INCLUDE_TESTS

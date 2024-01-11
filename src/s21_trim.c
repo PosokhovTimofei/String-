@@ -5,7 +5,8 @@ int find_index(const char *src, const char *trim_chars, int ind) {
   int resualt = 0;
   int lenght = s21_strlen(trim_chars);
   for (int i = 0; i < lenght; i++) {
-    if (src[ind] == trim_chars[i]) resualt = 1;
+    if (src[ind] == trim_chars[i])
+      resualt = 1;
   }
   return resualt;
 }
@@ -15,9 +16,11 @@ void *s21_trim(const char *src, const char *trim_chars) {
   if (src) {
     if (trim_chars && trim_chars[0]) {
       int left = 1, len = s21_strlen(src), right = len;
-      while (find_index(src, trim_chars, left)) left++;
+      while (find_index(src, trim_chars, left))
+        left++;
       if (left != right) {
-        while (find_index(src, trim_chars, right)) right--;
+        while (find_index(src, trim_chars, right))
+          right--;
       }
       int new_len = right - left;
       new_str = malloc(sizeof(char) * new_len + 1);

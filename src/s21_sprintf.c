@@ -1,6 +1,6 @@
 #include "s21_string.h"
-const char* parser_main(const char* format, flags* flg, va_list arguments) {
-  while (*format) {  //сначала смотрим наличие флагов
+const char *parser_main(const char *format, flags *flg, va_list arguments) {
+  while (*format) { //сначала смотрим наличие флагов
     if (*format == '+')
       flg->plus = 1;
     else if (*format == '-')
@@ -15,8 +15,10 @@ const char* parser_main(const char* format, flags* flg, va_list arguments) {
       break;
     format++;
   }
-  if (flg->minus == 1) flg->null = 0;
-  if (flg->plus == 1) flg->space = 0;  // если есть пллюс, пробел не считаем
+  if (flg->minus == 1)
+    flg->null = 0;
+  if (flg->plus == 1)
+    flg->space = 0; // если есть пллюс, пробел не считаем
   if (*format == '*') {
     flg->width = (int)va_arg(arguments, int);
     if (flg->width < 0) {
@@ -25,14 +27,14 @@ const char* parser_main(const char* format, flags* flg, va_list arguments) {
     }
     format++;
   }
-  while (*format) {  // проверяем ширину
+  while (*format) { // проверяем ширину
     if (*format > 47 && *format < 58)
       flg->width = flg->width * 10 + *format - 48;
     else
       break;
     format++;
   }
-  if (*format == '.') {  // точность
+  if (*format == '.') { // точность
     flg->point = 1;
     format++;
     if (*format == '*') {
@@ -61,8 +63,8 @@ const char* parser_main(const char* format, flags* flg, va_list arguments) {
   parser_spec(format, flg);
   return format;
 }
-void parser_spec(const char* format, flags* flg) {
-  if (*format == 'c') {  // спецификаторы
+void parser_spec(const char *format, flags *flg) {
+  if (*format == 'c') { // спецификаторы
     flg->c = 1;
   } else if (*format == 'd') {
     flg->d = 1;
@@ -104,10 +106,10 @@ void parser_spec(const char* format, flags* flg) {
     flg->n = 1;
   }
 }
-int s21_sprintf(char* str, const char* format, ...) {
+int s21_sprintf(char *str, const char *format, ...) {
   va_list arguments;
   va_start(arguments, format);
-  char* first = str;
+  char *first = str;
   while (*format) {
     if (*format == '%') {
       format++;
@@ -124,7 +126,7 @@ int s21_sprintf(char* str, const char* format, ...) {
   va_end(arguments);
   return str - first;
 }
-char* output_spec(flags* flg, char* str, va_list arguments, char* first) {
+char *output_spec(flags *flg, char *str, va_list arguments, char *first) {
   if (flg->d == 1 || flg->u == 1 || flg->i == 1) {
     str = add_in_str_d_u(flg, str, arguments);
   }
@@ -157,45 +159,52 @@ char* output_spec(flags* flg, char* str, va_list arguments, char* first) {
   }
   return str;
 }
-int size_of_argument_int(flags* flg, long long int a) {
+int size_of_argument_int(flags *flg, long long int a) {
   int rezult = 0;
   long int cp_a = a;
-  if (cp_a < 0) cp_a = -cp_a;
+  if (cp_a < 0)
+    cp_a = -cp_a;
   while (cp_a > 0) {
     cp_a /= 10;
     rezult++;
   }
-  if (a == 0 && rezult == 0 && flg->point == 0) rezult++;
-  if (flg->plus == 1 || flg->space == 1 || a < 0) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (a == 0 && rezult == 0 && flg->point == 0)
+    rezult++;
+  if (flg->plus == 1 || flg->space == 1 || a < 0)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   if (flg->accuracy >= rezult) {
     rezult = flg->accuracy;
-    if (flg->plus == 1 || flg->space == 1 || a < 0) rezult++;
+    if (flg->plus == 1 || flg->space == 1 || a < 0)
+      rezult++;
   }
   return rezult;
 }
-int size_of_argument_s(flags* flg, char* b) {
+int size_of_argument_s(flags *flg, char *b) {
   int rezult = 0;
   if (flg->point == 1) {
     if (flg->accuracy > (int)s21_strlen(b))
       rezult = s21_strlen(b);
     else
       rezult = flg->accuracy;
-    if (flg->width > rezult) rezult = flg->width;
+    if (flg->width > rezult)
+      rezult = flg->width;
   } else {
-    if (s21_strlen(b) < (size_t)flg->width)  /////////////////////////
+    if (s21_strlen(b) < (size_t)flg->width) /////////////////////////
       rezult = flg->width;
     else
-      rezult = s21_strlen(b);  /////////////////////////
+      rezult = s21_strlen(b); /////////////////////////
   }
   return rezult;
 }
-int size_of_argument_c(flags* flg) {
+int size_of_argument_c(flags *flg) {
   int rezult = 1;
-  if (flg->width > rezult) rezult = flg->width;
+  if (flg->width > rezult)
+    rezult = flg->width;
   return rezult;
 }
-int size_of_argument_float(flags* flg, long double c, long double acc) {
+int size_of_argument_float(flags *flg, long double c, long double acc) {
   int rezult = 0;
   long double pls = 1;
   if (flg->accuracy > 0) {
@@ -212,22 +221,29 @@ int size_of_argument_float(flags* flg, long double c, long double acc) {
     }
   }
   long long int c_int = (long long int)c;
-  if (c < 0) c_int *= -1;
+  if (c < 0)
+    c_int *= -1;
   if (flg->accuracy == 0) {
-    if ((int)(acc * 10) > 4) c_int++;
+    if ((int)(acc * 10) > 4)
+      c_int++;
   }
   while (c_int != 0) {
     c_int /= 10;
     rezult++;
   }
-  if (c_int == 0 && rezult == 0) rezult++;
-  if (flg->accuracy > 0) rezult += flg->accuracy + 1;
-  if (flg->accuracy == 0 && flg->hashtag == 1) rezult++;
-  if (flg->plus == 1 || flg->space == 1 || c < 0) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (c_int == 0 && rezult == 0)
+    rezult++;
+  if (flg->accuracy > 0)
+    rezult += flg->accuracy + 1;
+  if (flg->accuracy == 0 && flg->hashtag == 1)
+    rezult++;
+  if (flg->plus == 1 || flg->space == 1 || c < 0)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   return rezult;
 }
-int size_of_16x(flags* flg, unsigned long long int a) {
+int size_of_16x(flags *flg, unsigned long long int a) {
   int rezult = 0;
   if (flg->p == 1) {
     rezult = 2;
@@ -238,52 +254,68 @@ int size_of_16x(flags* flg, unsigned long long int a) {
     a /= 16;
     rezult++;
   }
-  if (a == 0 && rezult == 0 && flg->point == 0) rezult++;
-  if ((flg->plus == 1 || flg->space == 1) && flg->p == 1) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (a == 0 && rezult == 0 && flg->point == 0)
+    rezult++;
+  if ((flg->plus == 1 || flg->space == 1) && flg->p == 1)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   if (flg->accuracy >= rezult) {
     rezult = flg->accuracy;
-    if (flg->hashtag == 1 || flg->p == 1) rezult += 2;
+    if (flg->hashtag == 1 || flg->p == 1)
+      rezult += 2;
   }
   return rezult;
 }
-int size_of_8o(flags* flg, unsigned long long int a) {
+int size_of_8o(flags *flg, unsigned long long int a) {
   int rezult = 0;
-  if (flg->hashtag == 1) rezult = 1;
+  if (flg->hashtag == 1)
+    rezult = 1;
   while (a > 0) {
     a /= 8;
     rezult++;
   }
-  if (a == 0 && rezult == 0 && flg->point == 0) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (a == 0 && rezult == 0 && flg->point == 0)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   if (flg->accuracy >= rezult) {
     rezult = flg->accuracy;
   }
   return rezult;
 }
-int size_of_e(flags* flg, long double g) {
-  if (flg->point == 0) flg->accuracy = 6;
+int size_of_e(flags *flg, long double g) {
+  if (flg->point == 0)
+    flg->accuracy = 6;
   int rezult = 5;
-  if (abs(flg->normalize) > 99) rezult++;
-  if (flg->accuracy > 0) rezult += flg->accuracy + 1;
-  if (flg->accuracy == 0 && flg->hashtag == 1) rezult++;
-  if (flg->plus == 1 || flg->space == 1 || g < 0) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (abs(flg->normalize) > 99)
+    rezult++;
+  if (flg->accuracy > 0)
+    rezult += flg->accuracy + 1;
+  if (flg->accuracy == 0 && flg->hashtag == 1)
+    rezult++;
+  if (flg->plus == 1 || flg->space == 1 || g < 0)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   return rezult;
 }
-int size_of_nan_inf(flags* flg, long double c) {
+int size_of_nan_inf(flags *flg, long double c) {
   int rezult = 3;
-  if (flg->plus == 1 || flg->space == 1 || signbit(c) > 0) rezult++;
-  if (flg->width > rezult) rezult = flg->width;
+  if (flg->plus == 1 || flg->space == 1 || signbit(c) > 0)
+    rezult++;
+  if (flg->width > rezult)
+    rezult = flg->width;
   return rezult;
 }
-char* add_in_str_float(flags* flg, char* str, va_list arguments) {
+char *add_in_str_float(flags *flg, char *str, va_list arguments) {
   long double c;
   if (flg->L == 1)
     c = (long double)va_arg(arguments, long double);
   else
     c = (double)va_arg(arguments, double);
-  if (flg->point == 0) flg->accuracy = 6;
+  if (flg->point == 0)
+    flg->accuracy = 6;
   if (isnan(c) == 0 && isinf(c) == 0) {
     str = put_in_str_float1(flg, str, c);
   } else {
@@ -291,30 +323,35 @@ char* add_in_str_float(flags* flg, char* str, va_list arguments) {
   }
   return str;
 }
-char* put_in_str_float1(flags* flg, char* str, long double c) {
+char *put_in_str_float1(flags *flg, char *str, long double c) {
   long double cp_c = c;
-  if (cp_c < 0) cp_c *= -1;
+  if (cp_c < 0)
+    cp_c *= -1;
   long long int c_int = (long long int)cp_c;
   long double acc = (long double)(cp_c - c_int);
   int size = size_of_argument_float(flg, c, acc);
-  for (int i = 0; i < flg->accuracy; i++) acc *= 10;
-  if (flg->accuracy == 0 && (long long int)(acc * 10) > 4) c_int++;
-  if (fmodl(fabsl(acc) * 10, 10.0) > 4) acc = roundl(acc);
+  for (int i = 0; i < flg->accuracy; i++)
+    acc *= 10;
+  if (flg->accuracy == 0 && (long long int)(acc * 10) > 4)
+    c_int++;
+  if (fmodl(fabsl(acc) * 10, 10.0) > 4)
+    acc = roundl(acc);
   long long int check = 10;
-  for (int i = 0; i < flg->accuracy - 1; i++) check *= 10;
+  for (int i = 0; i < flg->accuracy - 1; i++)
+    check *= 10;
   long long int acc_int = (long long int)acc;
   if (acc_int == check) {
     acc_int = 0;
     c_int++;
   }
-  char* arr = (char*)malloc(size * sizeof(char));
+  char *arr = (char *)malloc(size * sizeof(char));
   str = put_in_str_float2(flg, str, c_int, acc_int, size, c, arr);
   free(arr);
   return str;
 }
-char* put_in_str_float2(flags* flg, char* str, long long int c_int,
+char *put_in_str_float2(flags *flg, char *str, long long int c_int,
                         long long int acc_int, int size, long double c,
-                        char* arr) {
+                        char *arr) {
   int cp_size = size;
   for (int i = 0; i < flg->accuracy; i++) {
     arr[cp_size - 1] = acc_int % 10 + 48;
@@ -361,7 +398,8 @@ char* put_in_str_float2(flags* flg, char* str, long long int c_int,
       arr[i] = ' ';
   }
   if (flg->minus == 1) {
-    if (c < 0) flg->space = 0;
+    if (c < 0)
+      flg->space = 0;
     arr = add_minus_for_float_p_x_o_e(flg, arr, size);
   }
   for (int i = 0; i < size; i++) {
@@ -370,11 +408,12 @@ char* put_in_str_float2(flags* flg, char* str, long long int c_int,
   }
   return str;
 }
-char* add_minus_for_float_p_x_o_e(flags* flg, char* arr, int size) {
-  if (flg->e || flg->E) size += 4;
-  char* cp_arr = (char*)malloc(sizeof(char) * size);
+char *add_minus_for_float_p_x_o_e(flags *flg, char *arr, int size) {
+  if (flg->e || flg->E)
+    size += 4;
+  char *cp_arr = (char *)malloc(sizeof(char) * size);
   s21_strncpy(cp_arr, arr,
-              size);  /////////////////////////////////////////////////////
+              size); /////////////////////////////////////////////////////
   int total = 0;
   for (int i = 0; i < size; i++) {
     if (cp_arr[i] == ' ' && cp_arr[i + 1] == ' ' && flg->space == 1 &&
@@ -390,12 +429,12 @@ char* add_minus_for_float_p_x_o_e(flags* flg, char* arr, int size) {
   free(cp_arr);
   return arr;
 }
-char* add_in_str_s(flags* flg, char* str, va_list arguments) {
-  char* b = (char*)va_arg(arguments, char*);
+char *add_in_str_s(flags *flg, char *str, va_list arguments) {
+  char *b = (char *)va_arg(arguments, char *);
   if (b != s21_NULL) {
     int size_b;
     if (flg->point == 0)
-      size_b = (int)s21_strlen(b);  ///////////////////////////////
+      size_b = (int)s21_strlen(b); ///////////////////////////////
     else {
       if (flg->accuracy > (int)s21_strlen(b))
         size_b = s21_strlen(b);
@@ -403,7 +442,7 @@ char* add_in_str_s(flags* flg, char* str, va_list arguments) {
         size_b = flg->accuracy;
     }
     int size_array = size_of_argument_s(flg, b);
-    char* array = (char*)malloc(sizeof(char) * size_array);
+    char *array = (char *)malloc(sizeof(char) * size_array);
     int total = 0;
     for (int i = 0; i < size_array; i++) {
       if (flg->minus == 1) {
@@ -431,22 +470,23 @@ char* add_in_str_s(flags* flg, char* str, va_list arguments) {
     str = add_in_str_null(flg, str);
   return str;
 }
-char* add_in_str_null(flags* flg, char* str) {
-  char* nul = "(null)";
+char *add_in_str_null(flags *flg, char *str) {
+  char *nul = "(null)";
   int size_array;
   if (flg->point == 1) {
     if (flg->accuracy > 6)
       size_array = 6;
     else
       size_array = 0;
-    if (flg->width > size_array) size_array = flg->width;
+    if (flg->width > size_array)
+      size_array = flg->width;
   } else {
     if (6 < flg->width)
       size_array = flg->width;
     else
       size_array = 6;
   }
-  char* array = (char*)malloc(sizeof(char) * size_array);
+  char *array = (char *)malloc(sizeof(char) * size_array);
   int size_nul;
   if (flg->point == 0)
     size_nul = 6;
@@ -480,11 +520,11 @@ char* add_in_str_null(flags* flg, char* str) {
   free(array);
   return str;
 }
-char* add_in_str_c(flags* flg, char* str, va_list arguments) {
+char *add_in_str_c(flags *flg, char *str, va_list arguments) {
   char b = (char)va_arg(arguments, int);
   int size = size_of_argument_c(flg);
   int total = size;
-  char* arr = (char*)malloc(sizeof(char) * size);
+  char *arr = (char *)malloc(sizeof(char) * size);
   arr[total - 1] = b;
   total--;
   for (int i = 0; i < size; i++) {
@@ -507,7 +547,7 @@ char* add_in_str_c(flags* flg, char* str, va_list arguments) {
   free(arr);
   return str;
 }
-char* add_in_str_d_u(flags* flg, char* str, va_list arguments) {
+char *add_in_str_d_u(flags *flg, char *str, va_list arguments) {
   long long int a = 0;
   if (flg->l == 1) {
     if (flg->d == 1 || flg->i == 1)
@@ -532,9 +572,10 @@ char* add_in_str_d_u(flags* flg, char* str, va_list arguments) {
   }
   int size = size_of_argument_int(flg, a);
   int cp_size = size;
-  char* arr = (char*)malloc(size * sizeof(char));
+  char *arr = (char *)malloc(size * sizeof(char));
   long long int cp_a2 = a;
-  if (cp_a2 < 0) cp_a2 = -cp_a2;
+  if (cp_a2 < 0)
+    cp_a2 = -cp_a2;
   if (cp_a2 != 0) {
     while (cp_a2 > 0) {
       arr[cp_size - 1] = cp_a2 % 10 + 48;
@@ -573,7 +614,7 @@ char* add_in_str_d_u(flags* flg, char* str, va_list arguments) {
   free(arr);
   return str;
 }
-char* add_flags_d_u(char* arr, flags* flg, long long int a, int cp_size,
+char *add_flags_d_u(char *arr, flags *flg, long long int a, int cp_size,
                     int size) {
   if (flg->plus == 1 && a >= 0 && flg->null == 0) {
     arr[cp_size - 1] = '+';
@@ -599,10 +640,11 @@ char* add_flags_d_u(char* arr, flags* flg, long long int a, int cp_size,
     }
   }
   if (flg->minus == 1 && flg->null == 0) {
-    char* cp_arr = (char*)malloc(sizeof(char) * size);
+    char *cp_arr = (char *)malloc(sizeof(char) * size);
     s21_strncpy(cp_arr, arr, size);
     int total = 0;
-    if (a < 0) flg->space = 0;
+    if (a < 0)
+      flg->space = 0;
     for (int i = 0; i < size; i++) {
       if (cp_arr[i] == ' ' && cp_arr[i + 1] == ' ' && flg->space == 1)
         arr[size - i - 1] = cp_arr[i];
@@ -617,18 +659,18 @@ char* add_flags_d_u(char* arr, flags* flg, long long int a, int cp_size,
   }
   return arr;
 }
-char* add_in_str_percent(char* str) {
+char *add_in_str_percent(char *str) {
   *str = '%';
   str++;
   return str;
 }
-char* add_in_str_p(flags* flg, char* str, va_list arguments) {
+char *add_in_str_p(flags *flg, char *str, va_list arguments) {
   unsigned long int d;
   d = (unsigned long int)va_arg(arguments, unsigned long int);
   if (d != 0) {
     int size = size_of_16x(flg, d);
     int total = size;
-    char* arr = (char*)malloc(sizeof(char) * size);
+    char *arr = (char *)malloc(sizeof(char) * size);
     while (d > 0) {
       if (d % 16 < 10)
         arr[total - 1] = d % 16 + 48;
@@ -668,7 +710,8 @@ char* add_in_str_p(flags* flg, char* str, va_list arguments) {
       arr[total - 1] = ' ';
       total--;
     }
-    if (flg->minus == 1) arr = add_minus_for_float_p_x_o_e(flg, arr, size);
+    if (flg->minus == 1)
+      arr = add_minus_for_float_p_x_o_e(flg, arr, size);
     for (int i = 0; i < size; i++) {
       *str = arr[i];
       str++;
@@ -678,15 +721,15 @@ char* add_in_str_p(flags* flg, char* str, va_list arguments) {
     str = add_in_str_nil(flg, str);
   return str;
 }
-char* add_in_str_nil(flags* flg, char* str) {
+char *add_in_str_nil(flags *flg, char *str) {
   flg->point = 0;
-  char* nul = "(nil)";
+  char *nul = "(nil)";
   int size_array;
   if (5 < flg->width)
     size_array = flg->width;
   else
     size_array = 5;
-  char* array = (char*)malloc(sizeof(char) * size_array);
+  char *array = (char *)malloc(sizeof(char) * size_array);
   int size_nul = 5;
   int total = 0;
   for (int i = 0; i < size_array; i++) {
@@ -712,7 +755,7 @@ char* add_in_str_nil(flags* flg, char* str) {
   free(array);
   return str;
 }
-char* add_in_str_x(flags* flg, char* str, va_list arguments) {
+char *add_in_str_x(flags *flg, char *str, va_list arguments) {
   long long unsigned int e;
   if (flg->l == 1)
     e = (unsigned long int)va_arg(arguments, unsigned long int);
@@ -722,10 +765,11 @@ char* add_in_str_x(flags* flg, char* str, va_list arguments) {
     e = (unsigned short int)va_arg(arguments, unsigned int);
   else
     e = (unsigned int)va_arg(arguments, unsigned int);
-  if (e == 0) flg->hashtag = 0;
+  if (e == 0)
+    flg->hashtag = 0;
   int size = size_of_16x(flg, e);
   int total = size;
-  char* arr = (char*)malloc(sizeof(char) * size);
+  char *arr = (char *)malloc(sizeof(char) * size);
   if (e > 0) {
     while (e > 0) {
       if (e % 16 < 10)
@@ -780,7 +824,7 @@ char* add_in_str_x(flags* flg, char* str, va_list arguments) {
   free(arr);
   return str;
 }
-char* add_in_str_x_flags(flags* flg, char* arr, int total, int size) {
+char *add_in_str_x_flags(flags *flg, char *arr, int total, int size) {
   if (flg->hashtag == 1 && flg->null == 0) {
     if (flg->X)
       arr[total - 1] = 'X';
@@ -803,10 +847,11 @@ char* add_in_str_x_flags(flags* flg, char* arr, int total, int size) {
       arr[1] = 'x';
     arr[0] = '0';
   }
-  if (flg->minus == 1) arr = add_minus_for_float_p_x_o_e(flg, arr, size);
+  if (flg->minus == 1)
+    arr = add_minus_for_float_p_x_o_e(flg, arr, size);
   return arr;
 }
-char* add_in_str_o(flags* flg, char* str, va_list arguments) {
+char *add_in_str_o(flags *flg, char *str, va_list arguments) {
   unsigned long long int f;
   if (flg->l == 1)
     f = (unsigned long int)va_arg(arguments, unsigned long int);
@@ -819,7 +864,7 @@ char* add_in_str_o(flags* flg, char* str, va_list arguments) {
   unsigned long long int cp_f = f;
   int size = size_of_8o(flg, f);
   int total = size;
-  char* arr = (char*)malloc(sizeof(char) * size);
+  char *arr = (char *)malloc(sizeof(char) * size);
   if (f > 0) {
     while (f > 0) {
       arr[total - 1] = f % 8 + 48;
@@ -848,7 +893,7 @@ char* add_in_str_o(flags* flg, char* str, va_list arguments) {
   free(arr);
   return str;
 }
-char* add_in_str_o_flags(flags* flg, char* arr, int total, int size,
+char *add_in_str_o_flags(flags *flg, char *arr, int total, int size,
                          unsigned long long int f) {
   if (flg->hashtag == 1 && f > 0) {
     arr[total - 1] = '0';
@@ -861,10 +906,11 @@ char* add_in_str_o_flags(flags* flg, char* arr, int total, int size,
       arr[total - 1] = ' ';
     total--;
   }
-  if (flg->minus == 1) arr = add_minus_for_float_p_x_o_e(flg, arr, size);
+  if (flg->minus == 1)
+    arr = add_minus_for_float_p_x_o_e(flg, arr, size);
   return arr;
 }
-char* add_in_str_e(flags* flg, char* str, va_list arguments) {
+char *add_in_str_e(flags *flg, char *str, va_list arguments) {
   long double g;
   if (flg->L == 1)
     g = (long double)va_arg(arguments, long double);
@@ -876,15 +922,17 @@ char* add_in_str_e(flags* flg, char* str, va_list arguments) {
     str = add_in_str_nan_inf(flg, str, g);
   return str;
 }
-char* put_in_str_e_g(flags* flg, char* str, long double g) {
+char *put_in_str_e_g(flags *flg, char *str, long double g) {
   long double cp_g = g;
-  if (cp_g < 0) cp_g *= -1;
+  if (cp_g < 0)
+    cp_g *= -1;
   normilize(&cp_g, flg);
   int size = size_of_e(flg, g);
   int total = size;
   long long int g_int = (long long int)cp_g;
   long double acc = (long double)(cp_g - g_int);
-  for (int i = 0; i < flg->accuracy; i++) acc *= 10;
+  for (int i = 0; i < flg->accuracy; i++)
+    acc *= 10;
   if (flg->accuracy == 0 && (long long int)(acc * 10) > 4) {
     g_int++;
     if (g_int == 10) {
@@ -897,7 +945,7 @@ char* put_in_str_e_g(flags* flg, char* str, long double g) {
     }
   }
   int count = 4;
-  char* arr = (char*)malloc(sizeof(char) * size);
+  char *arr = (char *)malloc(sizeof(char) * size);
   arr[total - 1] = abs(flg->normalize) % 10 + 48;
   arr[total - 2] = (abs(flg->normalize) / 10) % 10 + 48;
   total -= 2;
@@ -916,9 +964,11 @@ char* put_in_str_e_g(flags* flg, char* str, long double g) {
     arr[total - 2] = 'e';
   total -= 2;
 
-  if (fmodl(fabsl(acc) * 10, 10.0) > 4) acc = roundl(acc);
+  if (fmodl(fabsl(acc) * 10, 10.0) > 4)
+    acc = roundl(acc);
   long long int check = 10;
-  for (int i = 0; i < flg->accuracy - 1; i++) check *= 10;
+  for (int i = 0; i < flg->accuracy - 1; i++)
+    check *= 10;
   long long int acc_int = (long long int)acc;
   if (acc_int == check) {
     acc_int = 0;
@@ -932,10 +982,10 @@ char* put_in_str_e_g(flags* flg, char* str, long double g) {
   free(arr);
   return str;
 }
-char* add_in_str_nan_inf(flags* flg, char* str, long double c) {
+char *add_in_str_nan_inf(flags *flg, char *str, long double c) {
   int size = size_of_nan_inf(flg, c);
   int total = size;
-  char* arr = (char*)malloc(sizeof(char) * size);
+  char *arr = (char *)malloc(sizeof(char) * size);
   if (isnan(c)) {
     if (flg->E == 1) {
       arr[total - 1] = 'N';
@@ -973,7 +1023,8 @@ char* add_in_str_nan_inf(flags* flg, char* str, long double c) {
   for (int i = 0; i < total; i++) {
     arr[i] = ' ';
   }
-  if (flg->minus == 1) arr = add_minus_for_float_p_x_o_e(flg, arr, size);
+  if (flg->minus == 1)
+    arr = add_minus_for_float_p_x_o_e(flg, arr, size);
   for (int i = 0; i < size; i++) {
     *str = arr[i];
     str++;
@@ -981,7 +1032,7 @@ char* add_in_str_nan_inf(flags* flg, char* str, long double c) {
   free(arr);
   return str;
 }
-void normilize(long double* a, flags* flg) {
+void normilize(long double *a, flags *flg) {
   if (*a >= 10.0) {
     while (*a > 10.0) {
       *a /= 10.0;
@@ -994,9 +1045,9 @@ void normilize(long double* a, flags* flg) {
     }
   }
 }
-char* add_in_str_n(char* str, va_list arguments, char* first) {
+char *add_in_str_n(char *str, va_list arguments, char *first) {
   long int a = str - first;
-  int* adress = (int*)va_arg(arguments, int*);
+  int *adress = (int *)va_arg(arguments, int *);
   *adress = a;
   return str;
 }

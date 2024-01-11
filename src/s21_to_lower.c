@@ -8,7 +8,8 @@ void *s21_to_lower(const char *str) {
   if (str != s21_NULL) {
     int y = 0;
     res = (char *)malloc((s21_strlen(str) + 1) * sizeof(char));
-    if (!res) exit(0);
+    if (!res)
+      exit(0);
     for (int i = 0; str[i] != '\0'; i++) {
       if (str[i] >= 65 && str[i] <= 91) {
         res[i] = str[i] + 32;

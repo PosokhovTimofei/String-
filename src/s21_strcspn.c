@@ -1,11 +1,11 @@
 #include "s21_string.h"
 
-s21_size_t s21_strcspn(const char* str1, const char* str2) {
+s21_size_t s21_strcspn(const char *str1, const char *str2) {
   int counter = 0;
 
-  for (const char* a = str1; *a; a++) {
+  for (const char *a = str1; *a; a++) {
     unsigned short was = 0;
-    for (const char* b = str2; *b; b++) {
+    for (const char *b = str2; *b; b++) {
       if (*a == *b) {
         was = 1;
         break;

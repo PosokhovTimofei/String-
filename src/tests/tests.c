@@ -1826,7 +1826,6 @@ START_TEST(p_test8) {
 }
 END_TEST
 
-
 // Hash
 START_TEST(p_test13) {
   char str1[200];
@@ -2719,13 +2718,12 @@ START_TEST(strerror1) {
 END_TEST
 
 START_TEST(strerror2) {
-    char *str11 = s21_strerror(-1);
-    char *str12 = strerror(-1);
+  char *str11 = s21_strerror(-1);
+  char *str12 = strerror(-1);
 
-    ck_assert_str_eq(str11, str12);
-
-} END_TEST
-
+  ck_assert_str_eq(str11, str12);
+}
+END_TEST
 
 START_TEST(insert1) {
   char *s1 = "School-21 test";
@@ -2744,7 +2742,6 @@ START_TEST(insert1) {
   char *res6 = s21_insert(s6, "abc", 0);
   char *res7 = s21_insert(s7, "", 0);
 
-
   ck_assert_str_eq(res1, "Sch-ool-21 test");
   ck_assert_str_eq(res2, "shrekamogus");
   ck_assert_str_eq(res3, "shrekamogus");
@@ -2752,7 +2749,6 @@ START_TEST(insert1) {
   ck_assert_str_eq(res5, "inseSchool-21 testrt ");
   ck_assert_str_eq(res6, "abc");
   ck_assert_str_eq(res7, "abc");
-  
 
   free(res1);
   free(res2);
@@ -2761,7 +2757,6 @@ START_TEST(insert1) {
   free(res5);
   free(res6);
   free(res7);
-
 }
 END_TEST
 
@@ -2771,7 +2766,8 @@ START_TEST(trim1) {
   char s4[] = "hello, world";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2781,7 +2777,8 @@ START_TEST(trim2) {
   char *s4 = "";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2791,7 +2788,8 @@ START_TEST(trim3) {
   char *s4 = NULL;
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2801,7 +2799,8 @@ START_TEST(trim4) {
   char s4[] = "abcdefghij";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2811,7 +2810,8 @@ START_TEST(trim5) {
   char *s4 = "abc";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2821,7 +2821,8 @@ START_TEST(trim6) {
   char *s4 = "hello, world";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2831,7 +2832,8 @@ START_TEST(trim7) {
   char *s4 = NULL;
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2841,7 +2843,8 @@ START_TEST(trim8) {
   char s4[] = "";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2851,7 +2854,8 @@ START_TEST(trim9) {
   char *s4 = " s21 ";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2861,7 +2865,8 @@ START_TEST(trim10) {
   char *s4 = " s21 ";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2) free(s2);
+  if (s2)
+    free(s2);
 }
 END_TEST
 
@@ -2957,710 +2962,748 @@ START_TEST(to_upper_6) {
 END_TEST
 
 START_TEST(strncpy_1) {
-    char s1[255] = "";
-    char s2[255] = "";
-    ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
-} END_TEST
+  char s1[255] = "";
+  char s2[255] = "";
+  ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
+}
+END_TEST
 
 START_TEST(strncpy_2) {
-    char s1[255] = "";
-    char s2[255] = "OOps";
-    ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
-} END_TEST
+  char s1[255] = "";
+  char s2[255] = "OOps";
+  ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
+}
+END_TEST
 
 START_TEST(strncpy_3) {
-    char str_1[50] = "school";
-    char str_2[50] = "123456";
-    ck_assert_str_eq(strncpy(str_1, str_2, 3*2), s21_strncpy(str_1, str_2, 3*2));
-} END_TEST
+  char str_1[50] = "school";
+  char str_2[50] = "123456";
+  ck_assert_str_eq(strncpy(str_1, str_2, 3 * 2),
+                   s21_strncpy(str_1, str_2, 3 * 2));
+}
+END_TEST
 
 START_TEST(strncpy_4) {
-    char str_1[60] = "01 fhsfh";
-    char str_2[50] = "COOL!\n5";
-    ck_assert_str_eq(strncpy(str_1, str_2, 8-4), s21_strncpy(str_1, str_2, 8-4));
-} END_TEST
+  char str_1[60] = "01 fhsfh";
+  char str_2[50] = "COOL!\n5";
+  ck_assert_str_eq(strncpy(str_1, str_2, 8 - 4),
+                   s21_strncpy(str_1, str_2, 8 - 4));
+}
+END_TEST
 
 START_TEST(strncpy_5) {
-    char str_1[50] = "\n/f\f/n";
-    char str_2[50] = "33/f/n\f\n";
-    ck_assert_str_eq(strncpy(str_1, str_2, 0), s21_strncpy(str_1, str_2, 0));
-} END_TEST
+  char str_1[50] = "\n/f\f/n";
+  char str_2[50] = "33/f/n\f\n";
+  ck_assert_str_eq(strncpy(str_1, str_2, 0), s21_strncpy(str_1, str_2, 0));
+}
+END_TEST
 
 START_TEST(strncpy_6) {
-    char str_1[20] = "fffffffff ";
-    char str_2[] = " 007";
-    ck_assert_str_eq(strncpy(str_1, str_2, 12), s21_strncpy(str_1, str_2, 12));
-} END_TEST
+  char str_1[20] = "fffffffff ";
+  char str_2[] = " 007";
+  ck_assert_str_eq(strncpy(str_1, str_2, 12), s21_strncpy(str_1, str_2, 12));
+}
+END_TEST
 
 START_TEST(strncpy_7) {
-    char str_1[50] = "r_&()_+=   ";
-    char str_2[50] = "slovo'";
-    ck_assert_str_eq(strncpy(str_1, str_2, 8), s21_strncpy(str_1, str_2, 8));
-} END_TEST
+  char str_1[50] = "r_&()_+=   ";
+  char str_2[50] = "slovo'";
+  ck_assert_str_eq(strncpy(str_1, str_2, 8), s21_strncpy(str_1, str_2, 8));
+}
+END_TEST
 
 START_TEST(strncpy_8) {
-    char str_1[50] = "r43/8e3423 2";
-    char str_2[] = "'08' -l";
-    ck_assert_str_eq(strncpy(str_1, str_2, 8/4), s21_strncpy(str_1, str_2, 8/4));
-} END_TEST
+  char str_1[50] = "r43/8e3423 2";
+  char str_2[] = "'08' -l";
+  ck_assert_str_eq(strncpy(str_1, str_2, 8 / 4),
+                   s21_strncpy(str_1, str_2, 8 / 4));
+}
+END_TEST
 
 START_TEST(strncpy_9) {
-    char s1[255] = "SLOVOO";
-    char s2[255] = "Rrrrr";
-    ck_assert_pstr_eq(strncpy(s1, s2, 2), s21_strncpy(s1, s2, 2));
-} END_TEST
+  char s1[255] = "SLOVOO";
+  char s2[255] = "Rrrrr";
+  ck_assert_pstr_eq(strncpy(s1, s2, 2), s21_strncpy(s1, s2, 2));
+}
+END_TEST
 
-//symbols
+// symbols
 
 START_TEST(sscanf_2) {
-    char fstr[] = "%c%c%c";
-    char str[] = "abc";
-    int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
+  char fstr[] = "%c%c%c";
+  char str[] = "abc";
+  int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
 
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+}
+END_TEST
 
 START_TEST(sscanf_3) {
-    char fstr[] = "%c %c      %c";
-    char str[] = "1 a   c           ";
-    int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
+  char fstr[] = "%c %c      %c";
+  char str[] = "1 a   c           ";
+  int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+}
+END_TEST
 
 START_TEST(sscanf_4) {
-    char fstr[] = "%c %c %c";
-    char str[] = "   00 0    ";
-    int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
+  char fstr[] = "%c %c %c";
+  char str[] = "   00 0    ";
+  int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
 
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+}
+END_TEST
 
 START_TEST(sscanf_5) {
-    char fstr[] = "%c %c %c";
-    char str[] = "rrr";
-    int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
+  char fstr[] = "%c %c %c";
+  char str[] = "rrr";
+  int16_t a1 = 0, a2 = 5, b1 = 0, b2 = 5, c1 = 0, c2 = 5;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
 
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+}
+END_TEST
 
 // special symbols
 
-
 START_TEST(sscanf_10) {
-    char fstr[] = "%c %c %c %c";
-    char str[] = "z ' ' /";
-    int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
+  char fstr[] = "%c %c %c %c";
+  char str[] = "z ' ' /";
+  int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-    ck_assert_int_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+  ck_assert_int_eq(d1, d2);
+}
+END_TEST
 
 // symbols flag
 
 START_TEST(sscanf_12) {
-    char fstr[] = "%c %c %c %c";
-    char str[] = "z *'@";
-    int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
+  char fstr[] = "%c %c %c %c";
+  char str[] = "z *'@";
+  int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-    ck_assert_int_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+  ck_assert_int_eq(d1, d2);
+}
+END_TEST
 
 START_TEST(sscanf_14) {
-    char fstr[] = "%c %c %c %c";
-    char str[] = "z *'@";
-    int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
+  char fstr[] = "%c %c %c %c";
+  char str[] = "z *'@";
+  int16_t a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-    ck_assert_int_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+  ck_assert_int_eq(d1, d2);
+}
+END_TEST
 
-//skipping symbols
+// skipping symbols
 
 START_TEST(sscanf_16) {
-    char fstr[] = "%*c%*c%*c%*c";
-    char str[] = "   e ";
-    int16_t a1 = 0, a2 = 0;
+  char fstr[] = "%*c%*c%*c%*c";
+  char str[] = "   e ";
+  int16_t a1 = 0, a2 = 0;
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1);
-    int16_t res2 = sscanf(str, fstr, &a2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1);
+  int16_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 // strings
 
 START_TEST(sscanf_39) {
-    char s1[BUFF_SIZE] = {'\0'};
-    char s2[BUFF_SIZE] = {'\0'};
-    char s3[BUFF_SIZE] = {'\0'};
-    char s4[BUFF_SIZE] = {'\0'};
+  char s1[BUFF_SIZE] = {'\0'};
+  char s2[BUFF_SIZE] = {'\0'};
+  char s3[BUFF_SIZE] = {'\0'};
+  char s4[BUFF_SIZE] = {'\0'};
 
-    char s5[BUFF_SIZE] = {'\0'};
-    char s6[BUFF_SIZE] = {'\0'};
-    char s7[BUFF_SIZE] = {'\0'};
-    char s8[BUFF_SIZE] = {'\0'};
+  char s5[BUFF_SIZE] = {'\0'};
+  char s6[BUFF_SIZE] = {'\0'};
+  char s7[BUFF_SIZE] = {'\0'};
+  char s8[BUFF_SIZE] = {'\0'};
 
-    const char str[] = "Aboba Floppa Keppa Shleppa Anuroba";
-    const char fstr[] = "%s %s %s %s";
+  const char str[] = "Aboba Floppa Keppa Shleppa Anuroba";
+  const char fstr[] = "%s %s %s %s";
 
-    int16_t res1 = s21_sscanf(str, fstr, s1, s2, s3, s4);
-    int16_t res2 = sscanf(str, fstr, s5, s6, s7, s8);
+  int16_t res1 = s21_sscanf(str, fstr, s1, s2, s3, s4);
+  int16_t res2 = sscanf(str, fstr, s5, s6, s7, s8);
 
-    ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(res1, res2);
 
-    ck_assert_str_eq(s1, s5);
-    ck_assert_str_eq(s2, s6);
-    ck_assert_str_eq(s3, s7);
-    ck_assert_str_eq(s4, s8);
-} END_TEST
+  ck_assert_str_eq(s1, s5);
+  ck_assert_str_eq(s2, s6);
+  ck_assert_str_eq(s3, s7);
+  ck_assert_str_eq(s4, s8);
+}
+END_TEST
 
 START_TEST(sscanf_40) {
-    char s1[BUFF_SIZE] = {'\0'};
-    char s2[BUFF_SIZE] = {'\0'};
-    char s3[BUFF_SIZE] = {'\0'};
-    char s4[BUFF_SIZE] = {'\0'};
+  char s1[BUFF_SIZE] = {'\0'};
+  char s2[BUFF_SIZE] = {'\0'};
+  char s3[BUFF_SIZE] = {'\0'};
+  char s4[BUFF_SIZE] = {'\0'};
 
-    char s5[BUFF_SIZE] = {'\0'};
-    char s6[BUFF_SIZE] = {'\0'};
-    char s7[BUFF_SIZE] = {'\0'};
-    char s8[BUFF_SIZE] = {'\0'};
+  char s5[BUFF_SIZE] = {'\0'};
+  char s6[BUFF_SIZE] = {'\0'};
+  char s7[BUFF_SIZE] = {'\0'};
+  char s8[BUFF_SIZE] = {'\0'};
 
-    const char str[] = "aboba\tshlepa\tasdfasdf\tasdfasdf";
-    const char fstr[] = "%s%s%s%s";
+  const char str[] = "aboba\tshlepa\tasdfasdf\tasdfasdf";
+  const char fstr[] = "%s%s%s%s";
 
-    int16_t res1 = s21_sscanf(str, fstr, s1, s2, s3, s4);
-    int16_t res2 = sscanf(str, fstr, s5, s6, s7, s8);
+  int16_t res1 = s21_sscanf(str, fstr, s1, s2, s3, s4);
+  int16_t res2 = sscanf(str, fstr, s5, s6, s7, s8);
 
-    ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(res1, res2);
 
-    ck_assert_str_eq(s1, s5);
-    ck_assert_str_eq(s2, s6);
-    ck_assert_str_eq(s3, s7);
-    ck_assert_str_eq(s4, s8);
-} END_TEST
+  ck_assert_str_eq(s1, s5);
+  ck_assert_str_eq(s2, s6);
+  ck_assert_str_eq(s3, s7);
+  ck_assert_str_eq(s4, s8);
+}
+END_TEST
 
 START_TEST(sscanf_41) {
-    char s1[BUFF_SIZE] = {'\0'};
-    char s2[BUFF_SIZE] = {'\0'};
-    char s3[BUFF_SIZE] = {'\0'};
-    char s4[BUFF_SIZE] = {'\0'};
+  char s1[BUFF_SIZE] = {'\0'};
+  char s2[BUFF_SIZE] = {'\0'};
+  char s3[BUFF_SIZE] = {'\0'};
+  char s4[BUFF_SIZE] = {'\0'};
 
-    char s5[BUFF_SIZE] = {'\0'};
-    char s6[BUFF_SIZE] = {'\0'};
-    char s7[BUFF_SIZE] = {'\0'};
-    char s8[BUFF_SIZE] = {'\0'};
+  char s5[BUFF_SIZE] = {'\0'};
+  char s6[BUFF_SIZE] = {'\0'};
+  char s7[BUFF_SIZE] = {'\0'};
+  char s8[BUFF_SIZE] = {'\0'};
 
-    const char str[] = "aboba\tkepaboba floppa shleppa koooppa ap p p p p";
-    const char fstr[] = "%*s%*s%*s%*s";
+  const char str[] = "aboba\tkepaboba floppa shleppa koooppa ap p p p p";
+  const char fstr[] = "%*s%*s%*s%*s";
 
-    int16_t res1 = s21_sscanf(str, fstr);
-    int16_t res2 = sscanf(str, fstr);
+  int16_t res1 = s21_sscanf(str, fstr);
+  int16_t res2 = sscanf(str, fstr);
 
-    ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(res1, res2);
 
-    ck_assert_str_eq(s1, s5);
-    ck_assert_str_eq(s2, s6);
-    ck_assert_str_eq(s3, s7);
-    ck_assert_str_eq(s4, s8);
-} END_TEST
+  ck_assert_str_eq(s1, s5);
+  ck_assert_str_eq(s2, s6);
+  ck_assert_str_eq(s3, s7);
+  ck_assert_str_eq(s4, s8);
+}
+END_TEST
 
 // %n
 
-
 START_TEST(sscanf_49) {
-    int n1 = 0, n2 = 5;
+  int n1 = 0, n2 = 5;
 
-    const char str[BUFF_SIZE] = "50 60 70 80";
-    const char fstr[BUFF_SIZE] = "%n";
+  const char str[BUFF_SIZE] = "50 60 70 80";
+  const char fstr[BUFF_SIZE] = "%n";
 
-    int16_t res1 = s21_sscanf(str, fstr, &n1);
-    int16_t res2 = sscanf(str, fstr, &n2);
+  int16_t res1 = s21_sscanf(str, fstr, &n1);
+  int16_t res2 = sscanf(str, fstr, &n2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(n1, n2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(n1, n2);
+}
+END_TEST
 
 // %f %g %G
 
 START_TEST(sscanf_54) {
-    float a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
+  float a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0, d2 = 0;
 
-    const char str[] = ". . . .";
-    const char fstr[] = "%f %f %f %f";
+  const char str[] = ". . . .";
+  const char fstr[] = "%f %f %f %f";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_double_eq(a1, a2);
-    ck_assert_double_eq(b1, b2);
-    ck_assert_double_eq(c1, c2);
-    ck_assert_double_eq(d1, d2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_double_eq(a1, a2);
+  ck_assert_double_eq(b1, b2);
+  ck_assert_double_eq(c1, c2);
+  ck_assert_double_eq(d1, d2);
+}
+END_TEST
 
 // %u
 
 START_TEST(sscanf_62) {
-    unsigned long long int a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0,
-                           d1 = 0, d2 = 0;
-    const char str[] = "-1337 233333331 5008 3000";
-    const char fstr[] = "%1llu %2llu %5llu %4llu";
+  unsigned long long int a1 = 0, a2 = 0, b1 = 0, b2 = 0, c1 = 0, c2 = 0, d1 = 0,
+                         d2 = 0;
+  const char str[] = "-1337 233333331 5008 3000";
+  const char fstr[] = "%1llu %2llu %5llu %4llu";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-    ck_assert_int_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+  ck_assert_int_eq(d1, d2);
+}
+END_TEST
 
-//upeer
+// upeer
 
 START_TEST(sscanf_67) {
-    uint32_t a1, a2;
-    const char str[] = "F";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "F";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_69) {
-    uint32_t a1, a2;
-    const char str[] = "0x";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0x";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_70) {
-    uint32_t a1, a2;
-    const char str[] = "0X";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0X";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_72) {
-    uint32_t a1, a2;
-    const char str[] = "qF";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "qF";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_73) {
-    uint32_t a1, a2;
-    const char str[] = "          \n             \n     F";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "          \n             \n     F";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_78) {
-    const char str[] = "0xFF0x0xFFF 0xFFxFF";
-    const char fstr[] = "%*X";
-    uint32_t res1 = s21_sscanf(str, fstr);
-    uint32_t res2 = sscanf(str, fstr);
+  const char str[] = "0xFF0x0xFFF 0xFFxFF";
+  const char fstr[] = "%*X";
+  uint32_t res1 = s21_sscanf(str, fstr);
+  uint32_t res2 = sscanf(str, fstr);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_79) {
-    uint32_t a1, a2;
-    const char str[] = "tqwqpl";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "tqwqpl";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_80) {
-    uint32_t a1, a2;
-    const char str[] = "abcdef";
-    const char fstr[] = "%X";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "abcdef";
+  const char fstr[] = "%X";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
-
-//lower 
+// lower
 
 START_TEST(sscanf_82) {
-    uint32_t a1, a2;
-    const char str[] = "f";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "f";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_84) {
-    uint32_t a1, a2;
-    const char str[] = "0x";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0x";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_85) {
-    uint32_t a1, a2;
-    const char str[] = "0X";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0X";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_87) {
-    uint32_t a1, a2;
-    const char str[] = "qF";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "qF";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_88) {
-    uint32_t a1, a2;
-    const char str[] = "          \n             \n     F";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "          \n             \n     F";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_92) {
-    const char str[] = "0xFF0x0xFFF 0xFFxFF";
-    const char fstr[] = "%*x";
-    uint32_t res1 = s21_sscanf(str, fstr);
-    uint32_t res2 = sscanf(str, fstr);
+  const char str[] = "0xFF0x0xFFF 0xFFxFF";
+  const char fstr[] = "%*x";
+  uint32_t res1 = s21_sscanf(str, fstr);
+  uint32_t res2 = sscanf(str, fstr);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_93) {
-    uint32_t a1, a2;
-    const char str[] = "tqwqpl";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "tqwqpl";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_94) {
-    uint32_t a1, a2;
-    const char str[] = "abcdef";
-    const char fstr[] = "%x";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "abcdef";
+  const char fstr[] = "%x";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 // octal
 
 START_TEST(sscanf_96) {
-    uint32_t a1, a2;
-    const char str[] = "777";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "777";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_97) {
-    uint32_t a1, a2;
-    const char str[] = "0x7777777777777777777777";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0x7777777777777777777777";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_98) {
-    uint32_t a1, a2;
-    const char str[] = "0x";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0x";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_99) {
-    uint32_t a1, a2;
-    const char str[] = "0X";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0X";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_101) {
-    uint32_t a1, a2;
-    const char str[] = "q1";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "q1";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_102) {
-    uint32_t a1, a2;
-    const char str[] = "          \n             \n     5";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "          \n             \n     5";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_106) {
-    uint32_t a1, a2;
-    const char str[] = "0x12320x213x123213";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "0x12320x213x123213";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_107) {
-    const char str[] = "521561612";
-    const char fstr[] = "%*o";
-    uint32_t res1 = s21_sscanf(str, fstr);
-    uint32_t res2 = sscanf(str, fstr);
+  const char str[] = "521561612";
+  const char fstr[] = "%*o";
+  uint32_t res1 = s21_sscanf(str, fstr);
+  uint32_t res2 = sscanf(str, fstr);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_108) {
-    uint32_t a1, a2;
-    const char str[] = "tqwqpl";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "tqwqpl";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 START_TEST(sscanf_109) {
-    uint32_t a1, a2;
-    const char str[] = "01234567";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "01234567";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 START_TEST(sscanf_110) {
-    uint32_t a1, a2;
-    const char str[] = "-66";
-    const char fstr[] = "%o";
-    uint32_t res1 = s21_sscanf(str, fstr, &a1);
-    uint32_t res2 = sscanf(str, fstr, &a2);
+  uint32_t a1, a2;
+  const char str[] = "-66";
+  const char fstr[] = "%o";
+  uint32_t res1 = s21_sscanf(str, fstr, &a1);
+  uint32_t res2 = sscanf(str, fstr, &a2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-} END_TEST
-
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+}
+END_TEST
 
 // pointer
 
 START_TEST(sscanf_112) {
-    int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
-    const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
-    const char fstr[] = "%p %p %p %p";
+  int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
+  const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
+  const char fstr[] = "%p %p %p %p";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_ptr_eq(a1, a2);
-    ck_assert_ptr_eq(b1, b2);
-    ck_assert_ptr_eq(c1, c2);
-    ck_assert_ptr_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_ptr_eq(a1, a2);
+  ck_assert_ptr_eq(b1, b2);
+  ck_assert_ptr_eq(c1, c2);
+  ck_assert_ptr_eq(d1, d2);
+}
+END_TEST
 
 START_TEST(sscanf_113) {
-    int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
-    const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
-    const char fstr[] = "%p %p %p %p";
+  int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
+  const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
+  const char fstr[] = "%p %p %p %p";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_ptr_eq(a1, a2);
-    ck_assert_ptr_eq(b1, b2);
-    ck_assert_ptr_eq(c1, c2);
-    ck_assert_ptr_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_ptr_eq(a1, a2);
+  ck_assert_ptr_eq(b1, b2);
+  ck_assert_ptr_eq(c1, c2);
+  ck_assert_ptr_eq(d1, d2);
+}
+END_TEST
 
 START_TEST(sscanf_114) {
-    int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
-    const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
-    const char fstr[] = "%p %p %p %p";
+  int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
+  const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
+  const char fstr[] = "%p %p %p %p";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_ptr_eq(a1, a2);
-    ck_assert_ptr_eq(b1, b2);
-    ck_assert_ptr_eq(c1, c2);
-    ck_assert_ptr_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_ptr_eq(a1, a2);
+  ck_assert_ptr_eq(b1, b2);
+  ck_assert_ptr_eq(c1, c2);
+  ck_assert_ptr_eq(d1, d2);
+}
+END_TEST
 
 START_TEST(sscanf_115) {
-    int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
-    const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
-    const char fstr[] = "%p %p %p %p";
+  int *a1 = 0, *a2 = 0, *b1 = 0, *b2 = 0, *c1 = 0, *c2 = 0, *d1 = 0, *d2 = 0;
+  const char str[] = "0xFFFF 0xAAAA 0x7123 0xBBC1FF";
+  const char fstr[] = "%p %p %p %p";
 
-    int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
-    int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
+  int16_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1, &d1);
+  int16_t res2 = sscanf(str, fstr, &a2, &b2, &c2, &d2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_ptr_eq(a1, a2);
-    ck_assert_ptr_eq(b1, b2);
-    ck_assert_ptr_eq(c1, c2);
-    ck_assert_ptr_eq(d1, d2);
-} END_TEST
+  ck_assert_int_eq(res1, res2);
+  ck_assert_ptr_eq(a1, a2);
+  ck_assert_ptr_eq(b1, b2);
+  ck_assert_ptr_eq(c1, c2);
+  ck_assert_ptr_eq(d1, d2);
+}
+END_TEST
 
 //
 
 START_TEST(sscanf_116) {
-    int32_t a1, a2;
-    int32_t b1 = 80, b2 = 33;
-    int32_t c1 = 55, c2 = 33;
-    const char str[] = "12 % 13 % 14";
-    const char fstr[] = "%d %% %d %% %d";
-    int32_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
-    int32_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
+  int32_t a1, a2;
+  int32_t b1 = 80, b2 = 33;
+  int32_t c1 = 55, c2 = 33;
+  const char str[] = "12 % 13 % 14";
+  const char fstr[] = "%d %% %d %% %d";
+  int32_t res1 = s21_sscanf(str, fstr, &a1, &b1, &c1);
+  int32_t res2 = sscanf(str, fstr, &a2, &b2, &c2);
 
-    ck_assert_int_eq(res1, res2);
-    ck_assert_int_eq(a1, a2);
-    ck_assert_int_eq(b1, b2);
-    ck_assert_int_eq(c1, c2);
-} END_TEST
-
-
-
+  ck_assert_int_eq(res1, res2);
+  ck_assert_int_eq(a1, a2);
+  ck_assert_int_eq(b1, b2);
+  ck_assert_int_eq(c1, c2);
+}
+END_TEST
 
 START_TEST(sscanf_119) {
-    const char str[] = "%%%";
-    const char fstr[] = "%%%%%%";
-    int32_t res1 = s21_sscanf(str, fstr);
-    int32_t res2 = sscanf(str, fstr);
+  const char str[] = "%%%";
+  const char fstr[] = "%%%%%%";
+  int32_t res1 = s21_sscanf(str, fstr);
+  int32_t res2 = sscanf(str, fstr);
 
-    ck_assert_int_eq(res1, res2);
-} END_TEST
-
-
+  ck_assert_int_eq(res1, res2);
+}
+END_TEST
 
 Suite *s21suite_tests(void) {
   Suite *s = suite_create("suite s21_string");
@@ -3766,7 +3809,7 @@ Suite *s21suite_tests(void) {
   tcase_add_test(tc, s_test11);
   tcase_add_test(tc, s_test12);
   tcase_add_test(tc, s_test13);
-   tcase_add_test(tc, s_test15);
+  tcase_add_test(tc, s_test15);
   tcase_add_test(tc, s_test16);
 
   tcase_add_test(tc, u_test1);
@@ -3953,9 +3996,9 @@ Suite *s21suite_tests(void) {
   tcase_add_test(tc, sscanf_4);
   tcase_add_test(tc, sscanf_5);
   tcase_add_test(tc, sscanf_10);
-  tcase_add_test(tc, sscanf_12);  
-  tcase_add_test(tc, sscanf_14);  
-  tcase_add_test(tc, sscanf_16);  
+  tcase_add_test(tc, sscanf_12);
+  tcase_add_test(tc, sscanf_14);
+  tcase_add_test(tc, sscanf_16);
   tcase_add_test(tc, sscanf_39);
   tcase_add_test(tc, sscanf_40);
   tcase_add_test(tc, sscanf_41);
@@ -3995,7 +4038,7 @@ Suite *s21suite_tests(void) {
   tcase_add_test(tc, sscanf_115);
   tcase_add_test(tc, sscanf_116);
   tcase_add_test(tc, sscanf_119);
-
+  tcase_add_test(tc, upeer_hex_base_version);
 
   suite_add_tcase(s, tc);
   return s;
@@ -4008,7 +4051,8 @@ int main(void) {
   Suite *s = s21suite_tests();
   SRunner *sr = srunner_create(s);
 
-  for (int repeats = 0; repeats < 1; repeats++) srunner_run_all(sr, CK_NORMAL);
+  for (int repeats = 0; repeats < 1; repeats++)
+    srunner_run_all(sr, CK_NORMAL);
   numb_fail = srunner_ntests_failed(sr);
   srunner_free(sr);
   return numb_fail ? EXIT_FAILURE : EXIT_SUCCESS;
