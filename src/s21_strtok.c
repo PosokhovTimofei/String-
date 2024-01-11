@@ -41,11 +41,10 @@ char *olds;
 
 char *s21_strtok(char *str, const char *delim) {
   char *token = s21_NULL;
-  if (str == s21_NULL)
-    str = olds;
+  if (str == s21_NULL) str = olds;
 
   /* Scan leading delimiters.  */
-  str += s21_strspn(str, delim); // handles possible trailing delims
+  str += s21_strspn(str, delim);  // handles possible trailing delims
   if (*str == '\0') {
     olds = str;
     return s21_NULL;

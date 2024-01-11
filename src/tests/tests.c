@@ -2766,8 +2766,7 @@ START_TEST(trim1) {
   char s4[] = "hello, world";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2777,8 +2776,7 @@ START_TEST(trim2) {
   char *s4 = "";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2788,8 +2786,7 @@ START_TEST(trim3) {
   char *s4 = NULL;
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2799,8 +2796,7 @@ START_TEST(trim4) {
   char s4[] = "abcdefghij";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2810,8 +2806,7 @@ START_TEST(trim5) {
   char *s4 = "abc";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2821,8 +2816,7 @@ START_TEST(trim6) {
   char *s4 = "hello, world";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2832,8 +2826,7 @@ START_TEST(trim7) {
   char *s4 = NULL;
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2843,8 +2836,7 @@ START_TEST(trim8) {
   char s4[] = "";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2854,8 +2846,7 @@ START_TEST(trim9) {
   char *s4 = " s21 ";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -2865,8 +2856,7 @@ START_TEST(trim10) {
   char *s4 = " s21 ";
   char *s2 = s21_trim(s1, s3);
   ck_assert_pstr_eq(s4, s2);
-  if (s2)
-    free(s2);
+  if (s2) free(s2);
 }
 END_TEST
 
@@ -3326,8 +3316,7 @@ int main(void) {
   Suite *s = s21suite_tests();
   SRunner *sr = srunner_create(s);
 
-  for (int repeats = 0; repeats < 1; repeats++)
-    srunner_run_all(sr, CK_NORMAL);
+  for (int repeats = 0; repeats < 1; repeats++) srunner_run_all(sr, CK_NORMAL);
   numb_fail = srunner_ntests_failed(sr);
   srunner_free(sr);
   return numb_fail ? EXIT_FAILURE : EXIT_SUCCESS;

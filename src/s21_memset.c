@@ -5,5 +5,5 @@ void *s21_memset(void *str, int c, size_t n) {
   for (size_t i = 0; i < n; i++) {
     s[i] = c;
   }
-  return str; // проверка коммита
+  return str;  // проверка коммита
 }

@@ -207,7 +207,7 @@ int parse_double_g(const char **str, va_list *args) {
 }
 
 int parse_int_o(const char **str, va_list *args) {
-  int base = 8; // Восьмеричная система
+  int base = 8;  // Восьмеричная система
   int *arg = va_arg(*args, int *);
 
   skipWhitespace(str);
@@ -317,38 +317,38 @@ int handle_percent_specifier(const char **str) {
 
 int parse_specifier(const char specifier, const char **str, va_list *args) {
   switch (specifier) {
-  case 'd':
+    case 'd':
 
-    return parse_int(str, args);
-  case 's':
-    return parse_string(str, args);
-  case 'c':
-    return parse_char(str, args);
-  case 'i':
-    return parse_int_i(str, args);
-  case 'e':
-  case 'E':
-    return parse_double_e(str, args);
-  case 'f':
-    return parse_double_f(str, args);
-  case 'g':
-    return parse_double_g(str, args);
-  case 'G':
-    return parse_double_g(str, args);
-  case 'o':
-    return parse_int_o(str, args);
-  case 'u':
-    return parse_unsigned_int(str, args);
-  case 'x':
-  case 'X':
-    return parse_hex(str, args);
-  case 'p':
-    return parse_pointer(str, args);
-  case '%':
-    return handle_percent_specifier(str);
+      return parse_int(str, args);
+    case 's':
+      return parse_string(str, args);
+    case 'c':
+      return parse_char(str, args);
+    case 'i':
+      return parse_int_i(str, args);
+    case 'e':
+    case 'E':
+      return parse_double_e(str, args);
+    case 'f':
+      return parse_double_f(str, args);
+    case 'g':
+      return parse_double_g(str, args);
+    case 'G':
+      return parse_double_g(str, args);
+    case 'o':
+      return parse_int_o(str, args);
+    case 'u':
+      return parse_unsigned_int(str, args);
+    case 'x':
+    case 'X':
+      return parse_hex(str, args);
+    case 'p':
+      return parse_pointer(str, args);
+    case '%':
+      return handle_percent_specifier(str);
 
-  default:
-    return 0;
+    default:
+      return 0;
   }
 }
 
