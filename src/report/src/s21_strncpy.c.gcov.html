@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2024-01-11 16:38:30</td>
+            <td class="headerValue">2024-01-11 18:20:03</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -68,23 +68,23 @@
 <span id="L6"><span class="lineNum">       6</span>              : //выполнив копирование. если n больше длины строки src, весь оставшийся участок</span>
 <span id="L7"><span class="lineNum">       7</span>              : // dest будет заполнен нулевыми символами.</span>
 <span id="L8"><span class="lineNum">       8</span>              : </span>
-<span id="L9"><span class="lineNum">       9</span> <span class="tlaGNC tlaBgGNC">         118 : char* s21_strncpy(char* dest, const char* src, s21_size_t n) {</span></span>
-<span id="L10"><span class="lineNum">      10</span>              :   s21_size_t countcs;  //для отслеживания количества скопированных символов.</span>
+<span id="L9"><span class="lineNum">       9</span> <span class="tlaGNC tlaBgGNC">         118 : char *s21_strncpy(char *dest, const char *src, s21_size_t n) {</span></span>
+<span id="L10"><span class="lineNum">      10</span>              :   s21_size_t countcs; //для отслеживания количества скопированных символов.</span>
 <span id="L11"><span class="lineNum">      11</span>              : </span>
 <span id="L12"><span class="lineNum">      12</span> <span class="tlaGNC">         118 :   countcs = 0;</span></span>
 <span id="L13"><span class="lineNum">      13</span> <span class="tlaGNC">        1803 :   while (countcs &lt; n &amp;&amp; src &amp;&amp; src[countcs] &amp;&amp;</span></span>
-<span id="L14"><span class="lineNum">      14</span>              :          dest) {  //проверка, что не превышен лимит n, что символ в текущей</span>
-<span id="L15"><span class="lineNum">      15</span>              :                   //позиции src не является 0 ('\0'), и что указатели src и dest</span>
-<span id="L16"><span class="lineNum">      16</span>              :                   //не равны NULL.</span>
+<span id="L14"><span class="lineNum">      14</span>              :          dest) { //проверка, что не превышен лимит n, что символ в текущей</span>
+<span id="L15"><span class="lineNum">      15</span>              :                  //позиции src не является 0 ('\0'), и что указатели src и dest</span>
+<span id="L16"><span class="lineNum">      16</span>              :                  //не равны NULL.</span>
 <span id="L17"><span class="lineNum">      17</span> <span class="tlaGNC">        1685 :     dest[countcs] =</span></span>
-<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC">        1685 :         src[countcs];  //Копирование символа из src в dest на текущей позиции.</span></span>
+<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC">        1685 :         src[countcs]; //Копирование символа из src в dest на текущей позиции.</span></span>
 <span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">        1685 :     countcs++;</span></span>
 <span id="L20"><span class="lineNum">      20</span>              :   }</span>
 <span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">         128 :   while (countcs &lt; n &amp;&amp; src &amp;&amp;</span></span>
-<span id="L22"><span class="lineNum">      22</span>              :          dest) {  // если цикл завершился из-за достижения лимита n, но еще не</span>
-<span id="L23"><span class="lineNum">      23</span>              :                   // вся строка src была скопирована. в оставшуюся часть строки</span>
-<span id="L24"><span class="lineNum">      24</span>              :                   // dest пишем 0.</span>
-<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">          10 :     dest[countcs] = '\0';  //нулевой символ в текущей позиции строки dest.</span></span>
+<span id="L22"><span class="lineNum">      22</span>              :          dest) { // если цикл завершился из-за достижения лимита n, но еще не</span>
+<span id="L23"><span class="lineNum">      23</span>              :                  // вся строка src была скопирована. в оставшуюся часть строки</span>
+<span id="L24"><span class="lineNum">      24</span>              :                  // dest пишем 0.</span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">          10 :     dest[countcs] = '\0'; //нулевой символ в текущей позиции строки dest.</span></span>
 <span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">          10 :     countcs++;</span></span>
 <span id="L27"><span class="lineNum">      27</span>              :   }</span>
 <span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         118 :   return (dest);</span></span>
