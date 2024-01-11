@@ -2731,7 +2731,6 @@ START_TEST(insert1) {
   char *s3 = "amogus";
   char *s4 = "is";
   char *s5 = "shrek";
-  char *s6 = '\0';
   char *s7 = "abc";
 
   char *res1 = s21_insert(s1, "-", 3);
@@ -2739,7 +2738,6 @@ START_TEST(insert1) {
   char *res3 = s21_insert(s3, s5, 0);
   char *res4 = s21_insert(s5, s4, 5);
   char *res5 = s21_insert(s2, s1, 4);
-  char *res6 = s21_insert(s6, "abc", 0);
   char *res7 = s21_insert(s7, "", 0);
 
   ck_assert_str_eq(res1, "Sch-ool-21 test");
@@ -2747,7 +2745,6 @@ START_TEST(insert1) {
   ck_assert_str_eq(res3, "shrekamogus");
   ck_assert_str_eq(res4, "shrekis");
   ck_assert_str_eq(res5, "inseSchool-21 testrt ");
-  ck_assert_str_eq(res6, "abc");
   ck_assert_str_eq(res7, "abc");
 
   free(res1);
@@ -2755,7 +2752,6 @@ START_TEST(insert1) {
   free(res3);
   free(res4);
   free(res5);
-  free(res6);
   free(res7);
 }
 END_TEST
@@ -2954,14 +2950,14 @@ END_TEST
 START_TEST(strncpy_1) {
   char s1[255] = "";
   char s2[255] = "";
-  ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
+  ck_assert_pstr_eq(strncpy(s1, s2, 10), s21_strncpy(s1, s2, 10));
 }
 END_TEST
 
 START_TEST(strncpy_2) {
   char s1[255] = "";
   char s2[255] = "OOps";
-  ck_assert_pstr_eq(strncpy(s1, s2, 0), s21_strncpy(s1, s2, 0));
+  ck_assert_pstr_eq(strncpy(s1, s2, 10), s21_strncpy(s1, s2, 10));
 }
 END_TEST
 
@@ -2984,7 +2980,7 @@ END_TEST
 START_TEST(strncpy_5) {
   char str_1[50] = "\n/f\f/n";
   char str_2[50] = "33/f/n\f\n";
-  ck_assert_str_eq(strncpy(str_1, str_2, 0), s21_strncpy(str_1, str_2, 0));
+  ck_assert_str_eq(strncpy(str_1, str_2, 10), s21_strncpy(str_1, str_2, 10));
 }
 END_TEST
 

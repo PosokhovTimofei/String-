@@ -48,35 +48,35 @@ int s21_sscanf(const char *str, const char *format, ...);
 
 // SPRINTF
 typedef struct flags {
-  int c;       //
-  int d;       //
-  int f;       //
-  int u;       //
-  int s;       // СПЕЦИФИКАТОРЫ
-  int percent; //
-  int i;       //
-  int e;       //
-  int E;       //
+  int c;        //
+  int d;        //
+  int f;        //
+  int u;        //
+  int s;        // СПЕЦИФИКАТОРЫ
+  int percent;  //
+  int i;        //
+  int e;        //
+  int E;        //
   int g;
   int G;
-  int o;    //
-  int x;    //
-  int X;    //
-  int p;    //
-  int n;    //
-  int h;    //
-  int l;    //
-  int L;    //
-  int plus; //Перед положительными числами выводится знак '+'
-  int minus; //Результат преобразования выравнивается по левому краю
-  int space; //Если не указан модификатор '+', то перед положительными будет
-             //выводиться пробел.
-  int null;  //ширина заполняется нолями
-  int hashtag;   //
-  int width;     //ширина
-  int point;     //флаг точки
-  int accuracy;  //точность
-  int normalize; //степень числв
+  int o;     //
+  int x;     //
+  int X;     //
+  int p;     //
+  int n;     //
+  int h;     //
+  int l;     //
+  int L;     //
+  int plus;  //Перед положительными числами выводится знак '+'
+  int minus;  //Результат преобразования выравнивается по левому краю
+  int space;  //Если не указан модификатор '+', то перед положительными будет
+              //выводиться пробел.
+  int null;   //ширина заполняется нолями
+  int hashtag;    //
+  int width;      //ширина
+  int point;      //флаг точки
+  int accuracy;   //точность
+  int normalize;  //степень числв
 
 } flags;
 
