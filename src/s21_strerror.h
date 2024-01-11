@@ -2,7 +2,7 @@
 
 #if defined(__APPLE__)
 #define MAX_ERRNUMBER 107
-#define ERORR "Unknown error: "
+#define ERROR "Unknown error: "
 
 static const char *errorLIST[MAX_ERRNUMBER] = {
     [0] = "Undefined error: 0",
@@ -111,9 +111,7 @@ static const char *errorLIST[MAX_ERRNUMBER] = {
     [103] = "Policy not found",
     [104] = "State not recoverable",
     [105] = "Previous owner died",
-    [106] = "Interface output queue is full" };
-
-
+    [106] = "Interface output queue is full"};
 
 #elif defined(__linux__)
 #define MAX_ERRNUMBER 134
@@ -256,7 +254,3 @@ static const char *errorLIST[MAX_ERRNUMBER] = {
 };
 
 #endif
-
-
-
-

@@ -1,3 +1,4 @@
+
 FLAGS= -lm -lsubunit -lcheck -lpthread 
 CC=gcc -Wall -Wextra -Werror -std=c11
 OS=MAC
@@ -8,7 +9,7 @@ GCOVFLAGS=-fprofile-arcs -ftest-coverage
 LIBNAME=s21_string.a
 GLFLAGS=--coverage
 sourceFilesArray=$(ls sourceFiles)
-TEST_FILES = tests/*c
+TEST_FILES = tests/tests.c
  
 ifeq ($(UNAME_S),Linux)
 	CHECKFLAGS= -lcheck
@@ -50,12 +51,12 @@ s21_string.a:
 	rm -rf *.o
  
 test: s21_string.a
-	$(CC) $(CHECKFLAGS) $(GLFLAGS) $(GCOVFLAGS) tests/s21_tests.c  -L. s21_string.a  -o s21_test_insert -lcheck $(ADD_LIB)
+	$(CC) $(CHECKFLAGS) $(GLFLAGS) $(GCOVFLAGS) tests/tests.c  -L. s21_string.a  -o s21_test -lcheck $(ADD_LIB)
  
 	make start_tests
  
 start_tests:
-	./s21_test_insert
+	./s21_test
 
  
  
